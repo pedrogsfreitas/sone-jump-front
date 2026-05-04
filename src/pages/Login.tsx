@@ -20,7 +20,9 @@ export default function Login() {
 
     try {
       setIsLoading(true);
-      await loginUser({ username, password });
+      const response = await loginUser({ username, password });
+      localStorage.setItem("token", response.token);
+      localStorage.setItem("userId", String(response.id));
       navigate("/quiz");
     } catch (error) {
       console.error(error);

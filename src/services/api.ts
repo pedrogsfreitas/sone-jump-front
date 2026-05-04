@@ -57,6 +57,10 @@ export async function apiRequest<TResponse, TBody = unknown>(
   if (body !== undefined && !normalizedHeaders.has("Content-Type")) {
     normalizedHeaders.set("Content-Type", "application/json");
   }
+  const token = localStorage.getItem("token");
+  if (token && !normalizedHeaders.has("Authorization")) {
+    normalizedHeaders.set("Authorization", `Bearer ${token}`);
+  }
 
   const response = await fetch(buildUrl(endpoint), {
     method,

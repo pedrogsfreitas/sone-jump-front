@@ -3,6 +3,7 @@ import { apiRequest } from "../api";
 const login_endpoints = {
     register: "/api/login/register",
     login: "/api/login/authenticate",
+    forgotPassword: "/api/login/forgot-password",
 };
 
 export type RegisterParams = {
@@ -38,6 +39,17 @@ export function register(params: RegisterParams) {
 
 export function login(params: AuthParams) {
     return apiRequest<AuthResponse, AuthParams>(login_endpoints.login, {
+        method: "POST",
+        body: params,
+    });
+}
+
+export type ForgotPasswordParams = {
+    email: string;
+};
+
+export function forgotPassword(params: ForgotPasswordParams) {
+    return apiRequest<void, ForgotPasswordParams>(login_endpoints.forgotPassword, {
         method: "POST",
         body: params,
     });
